@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS tenants (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, api_key TEXT NOT NULL UNIQUE, plan_tier TEXT NOT NULL DEFAULT 'start', is_active BOOLEAN NOT NULL DEFAULT 1, webhook_url TEXT, license_key TEXT, license_expires_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS tenant_api_keys (id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, name TEXT NOT NULL, api_key TEXT NOT NULL UNIQUE, role TEXT NOT NULL DEFAULT 'admin', is_active BOOLEAN NOT NULL DEFAULT 1, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO tenants (id,name,api_key,plan_tier) VALUES (1,'Default Tenant','dev_default_tenant_key','start');

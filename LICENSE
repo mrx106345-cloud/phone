@@ -1,0 +1,38 @@
+PhoneBot Proprietary Software License Agreement
+
+Copyright (c) 2026 Vendor. All rights reserved.
+
+1. GRANT. Vendor grants you a non-exclusive, non-transferable, subscription
+   license to install and run one copy of the PhoneBot software on one
+   computer, for the subscription term stated on your invoice/license key.
+
+2. RESTRICTIONS. You may not reverse engineer, redistribute, sublicense,
+   rent, lease, or resell the software except as expressly authorized in
+   writing by Vendor. License keys are machine-bound and may not be shared
+   across computers.
+
+3. THIRD-PARTY COMPONENTS. The software bundles open-source components
+   (Ollama, qwen2.5, Piper, faster-whisper, cloudflared, pywebview, etc.)
+   under their respective licenses. See THIRD_PARTY_NOTICES.md. The GPL-3.0
+   Piper component is distributed under GPL-3.0; complete corresponding
+   source is available from Vendor on request.
+
+4. DATA. Call recordings/transcripts/SQLite data belong to you. You are
+   responsible for obtaining consent from callers as required by law
+   (TCPA, GDPR, etc.). Vendor is not liable for misuse.
+
+5. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY
+   KIND. VENDOR DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+   MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+
+6. LIMITATION OF LIABILITY. In no event shall Vendor be liable for indirect,
+   incidental, or consequential damages. Vendor's total liability shall not
+   exceed the fees paid for the subscription term.
+
+7. TERMINATION. This license terminates automatically if you breach its
+   terms. Upon termination you must stop using and destroy all copies.
+
+8. GOVERNING LAW. Laws of Vendor's principal place of business, excluding
+   conflict-of-law rules.
+
+For licensing questions: contact your vendor/reseller.

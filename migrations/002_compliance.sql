@@ -1,0 +1,14 @@
+ALTER TABLE calls ADD COLUMN disposition TEXT;
+ALTER TABLE calls ADD COLUMN customer_id INTEGER;
+ALTER TABLE calls ADD COLUMN campaign_id INTEGER;
+ALTER TABLE calls ADD COLUMN outcome TEXT DEFAULT '';
+ALTER TABLE calls ADD COLUMN notes TEXT DEFAULT '';
+ALTER TABLE calls ADD COLUMN consent_announced_at TEXT;
+ALTER TABLE calls ADD COLUMN voicemail INTEGER DEFAULT 0;
+ALTER TABLE calls ADD COLUMN canceled INTEGER DEFAULT 0;
+ALTER TABLE calls ADD COLUMN tenant_id INTEGER;
+ALTER TABLE contacts ADD COLUMN subscribed INTEGER DEFAULT 1;
+ALTER TABLE contacts ADD COLUMN unsubscribed_at TEXT;
+ALTER TABLE contacts ADD COLUMN consent_source TEXT;
+ALTER TABLE contacts ADD COLUMN consent_timestamp TEXT;
+ALTER TABLE contacts ADD COLUMN tenant_id INTEGER;

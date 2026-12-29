@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS schema_migrations (filename TEXT PRIMARY KEY, executed_at TEXT DEFAULT CURRENT_TIMESTAMP);

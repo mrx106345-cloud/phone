@@ -1,0 +1,63 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+data/
+phone_agent.db
+phone_agent.db-wal
+phone_agent.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+.dockerignore
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Ollama
+ollama_data/
+
+# Build artifacts
+dist/
+build/
+*.spec
+
+# Licensing (pryonx) - private key NEVER shipped
+keygen/license_priv.pem
+keygen/license_priv(1).pem
+*.key
+*.pem
+!keygen/license_pub.pem
+!vendor/license_pub.pem

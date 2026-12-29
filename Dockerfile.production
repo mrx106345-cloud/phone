@@ -1,0 +1,66 @@
+﻿# Production Dockerfile for AI Phone Agent (PhoneBot) - Ed25519 machine-bound licence
+# NOTE: the licence is bound to the HOST machine id; containers/hostnames that change
+# will fail verification. Desktop installs are the primary target.
+FROM python:3.14-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Ensure data dir exists and is writable; support DATABASE_PATH=/app/data/...
+RUN mkdir -p data logs static && \
+    chown -R appuser:appuser /app
+
+USER appuser
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+EXPOSE 8000
+
+ENV ENVIRONMENT=production
+ENV TWILIO_VERIFY=true
+ENV DEBUG=false
+ENV HOST=0.0.0.0
+ENV PORT=8000
+ENV DATABASE_PATH=/app/data/phone_agent.db
+ENV LOG_LEVEL=INFO
+# API_KEY must be provided at runtime (not baked in); client Twilio creds in .env at setup.
+# 10M scale + inbound <1s / 1.5s max tuning + 500 concurrent calls scaling (single set; no duplicate keys)
+ENV OUTBOUND_CPS=500
+ENV ENGINE_BATCH_SIZE=500
+ENV ENGINE_TICK=1
+ENV AI_TIMEOUT=3.0
+ENV AI_MAX_CONCURRENT=500
+ENV AI_CB_THRESHOLD=50
+ENV AI_CB_COOLDOWN=10
+ENV MAX_CSV_SIZE=524288000
+ENV MAX_CSV_ROWS=10000000
+ENV MAX_JOBS_BULK=10000000
+# Local STT (Whisper) - zero API costs
+ENV WHISPER_MODEL=tiny
+ENV WHISPER_COMPUTE=int8
+ENV WHISPER_DEVICE=cpu
+ENV TTS_POOL_SIZE=50
+# Offline AI: local Ollama + pre-seeded qwen2.5:3b in vendor/ollama-models (no cloud LLM key)
+ENV OLLAMA_BASE_URL=http://localhost:11434
+ENV OLLAMA_MODEL=qwen2.5:3b
+
+# Inbound multi-concurrent (10k): 4 workers; queue one-by-one outbound strictly 1/sec per number via engine throttle
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
