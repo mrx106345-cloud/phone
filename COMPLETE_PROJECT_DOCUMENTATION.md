@@ -1,8 +1,8 @@
 # PhoneBot - Complete Project Documentation
 
-**Last Updated:** 2026-12-29
+**Last Updated:** 2026-12-30
 **Project Location:** `call_agent/`
-**GitHub Repository:** https://github.com/mrx106345-cloud/phone.git (push incomplete due to large binary files)
+**GitHub Repository:** https://github.com/mrx106345-cloud/phone.git
 
 ---
 
@@ -48,51 +48,23 @@ PhoneBot is a Windows desktop AI call center application that:
 
 ---
 
-## What Was Skipped in Git
+## Git Tracking and Ignored Data
 
-The initial git push failed due to large binary files. The following were included in the commit but need to be handled differently:
+- **Regular Git:** application source, tests, migrations, documentation,
+  configuration, `.env.example`, `PhoneBot.spec`, and `.dockerignore`.
+- **Git LFS:** runtime binaries and model assets under `vendor/`, plus ONNX voice
+  models under `models/`. LFS storage and bandwidth quotas apply.
+- **Ignored:** `.env` and other environment files, local SQLite databases, logs,
+  Python caches/virtual environments, and generated `dist/`, `build/`, and
+  `installer/Output/` contents.
+- **Never commit:** credentials, API tokens, private signing keys, or the
+  generated installer. GitHub's Git LFS per-file limit is 2 GB; distribute the
+  installer using a release/download service instead.
 
-### Large Binary Files (Excluded from .gitignore but too large for git)
-1. **Vendor Binaries** (~3-4 GB total):
-   - `vendor/ollama/` - Ollama runtime + libraries
-   - `vendor/ollama-models/` - qwen2.5:3b model files
-   - `vendor/piper/` - Piper TTS engine + voice models
-   - `vendor/whisper/` - faster-whisper model files
-   - `vendor/cloudflared.exe` - Cloudflare tunnel binary
-   - `vendor/ngrok.exe` - ngrok tunnel binary
-
-2. **Model Files** (~500 MB):
-   - `models/piper/*.onnx` - Piper voice models
-   - `models/piper/*.onnx.json` - Model metadata
-
-3. **Build Artifacts** (Should be in .gitignore):
-   - `dist/` - PyInstaller build output
-   - `build/` - PyInstaller build cache
-   - `installer/Output/PhoneBot-Setup-1.0.0.exe` - Final installer
-
-### Recommended Git Strategy
-1. **Update .gitignore** to exclude:
-   ```
-   vendor/
-   models/
-   dist/
-   build/
-   installer/Output/
-   *.onnx
-   *.gguf
-   ```
-
-2. **Use Git LFS** for large files:
-   ```bash
-   git lfs track "vendor/**/*.exe"
-   git lfs track "vendor/**/*.dll"
-   git lfs track "models/**/*.onnx"
-   git lfs track "vendor/ollama-models/**"
-   ```
-
-3. **Alternative**: Create a separate release repository for binaries or use GitHub Releases
-
-4. **For the vendor/ folder**: Consider downloading during install/build rather than committing
+The repository's earlier commits contain these assets as regular Git blobs.
+Follow `GITHUB_SETUP_INSTRUCTIONS.md` to convert runtime/model history to LFS
+and remove installer output from local history before the first push. Check the
+GitHub LFS quota before uploading several gigabytes.
 
 ---
 
@@ -914,7 +886,7 @@ cd installer
 | Dashboard blank | Server starting; wait 15 s and reopen from tray/shortcut |
 | Port 8000 busy | Change `PORT` in `%LOCALAPPDATA%\PhoneBot\.env`, restart app |
 | "An application control policy has blocked this file" | See SETUP_GUIDE section 8 (Smart App Control) - retry or turn off Smart App Control |
-| Git push failed (HTTP 500) | Large binary files; use Git LFS or exclude vendor/ from git |
+| LFS assets are missing after clone | Install Git LFS and run `git lfs pull`; see `GITHUB_SETUP_INSTRUCTIONS.md` |
 | PyInstaller build fails | Check vendor/ files are present; verify PhoneBot.spec paths |
 | Ollama not responding | Ensure `vendor/ollama/ollama.exe serve` is running |
 | TTS not working | Check Piper models in `models/piper/` and `vendor/piper/` |
@@ -999,8 +971,10 @@ python -c "from license import verify; print(verify('YOUR_LICENSE_KEY'))"
 - **Smart App Control:** Unsigned builds may be blocked on Windows 11
 
 ### File Size Issues
-- **Git push failed:** Large vendor binaries (3-4 GB) cause HTTP 500
-- **Solution needed:** Git LFS, separate release repo, or download during install
+- **Runtime and model files:** Stored with Git LFS; check account storage and
+  bandwidth quotas before pushing.
+- **Generated installer:** Excluded from Git because it exceeds GitHub's
+  per-file LFS limit; distribute it through a suitable release/download channel.
 
 ### Duplicate Files (Cleaned Up)
 - Before cleanup: Many `(1).py`, `(2).py` duplicate files
@@ -1025,10 +999,8 @@ python -c "from license import verify; print(verify('YOUR_LICENSE_KEY'))"
 
 ### To Continue This Project:
 
-1. **Fix Git Push Issue:**
-   - Implement Git LFS for large files
-   - Or exclude vendor/ from git and add download script
-   - Or use GitHub Releases for binaries
+1. **Git setup:** Follow `GITHUB_SETUP_INSTRUCTIONS.md` to migrate the historical
+   runtime/model assets to LFS and remove generated installer output before push.
 
 2. **Complete Verification:**
    - Test live Twilio inbound call

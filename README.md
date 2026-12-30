@@ -28,6 +28,18 @@ Windows desktop AI call center: answers inbound calls, places outbound campaigns
 - Internet (Twilio + first-time license check)
 - A paid Twilio account with a voice-capable number
 
+## Repository contents
+
+- Source code, tests, migrations, setup/build configuration, and documentation
+  belong in Git.
+- Bundled runtime and model assets in `vendor/` and `models/` use Git LFS. Install
+  Git LFS before cloning so these assets are downloaded correctly.
+- `.env`, local databases, logs, caches, and generated output in
+  `installer/Output/`, `dist/`, and `build/` are excluded from Git.
+- `PhoneBot.spec`, `.dockerignore`, and `.env.example` are tracked project inputs.
+- Do not commit credentials, private signing keys, or the generated installer.
+  See `GITHUB_SETUP_INSTRUCTIONS.md` for migration and push steps.
+
 ## Data locations
 
 | What | Where |

@@ -37,9 +37,6 @@ Thumbs.db
 *.swo
 *~
 
-# Docker
-.dockerignore
-
 # Testing
 .pytest_cache/
 .coverage
@@ -53,6 +50,8 @@ ollama_data/
 dist/
 build/
 *.spec
+!PhoneBot.spec
+installer/Output/
 
 # Licensing (pryonx) - private key NEVER shipped
 keygen/license_priv.pem
