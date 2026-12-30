@@ -47,7 +47,7 @@ intend to coordinate a history replacement.
 3. Migrate committed runtime and model files:
 
    ```powershell
-   git lfs migrate import --everything --include="vendor/**/*.exe,vendor/**/*.dll,vendor/**/*.bin,vendor/**/*.onnx,vendor/ollama-models/blobs/**,models/piper/*.onnx"
+   git lfs migrate import --include-ref=refs/heads/main --skip-fetch --include="vendor/**/*.exe,vendor/**/*.dll,vendor/**/*.bin,vendor/**/*.onnx,vendor/ollama-models/blobs/**,models/piper/*.onnx"
    ```
 
 4. Remove generated installer artifacts from all local commits:
