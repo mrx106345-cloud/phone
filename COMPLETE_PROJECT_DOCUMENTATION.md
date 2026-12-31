@@ -67,7 +67,7 @@ Verified against GitHub on 2026-12-31:
 
 | Item | Result | Verification |
 |---|---|---|
-| Repository state | Pushed and synchronized | Local `main` and `origin/main` are commit `d037245f314d03c625a1498877b6c1eebdd04379` |
+| Repository state | Pushed and synchronized | The audit was recorded in commit `0dccabe349df9036c8f3a8a13d70c96f742287bc`; subsequent documentation corrections are normal follow-up commits |
 | Project files | Pushed | 189 tracked files in the repository |
 | Source, tests, migrations, and docs | Pushed with regular Git | Includes all Markdown files, Python sources, SQL migrations, tests, and setup/build scripts |
 | Runtime/model files | Pushed with Git LFS | 82 files are tracked as LFS objects |

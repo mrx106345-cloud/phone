@@ -23,8 +23,9 @@ release or download service instead.
 As of 2026-12-31, `main` is pushed and synchronized with
 `https://github.com/mrx106345-cloud/phone.git`.
 
-- Local `HEAD`: `d037245f314d03c625a1498877b6c1eebdd04379`
-- Remote `origin/main`: `d037245f314d03c625a1498877b6c1eebdd04379`
+- Audit commit: `0dccabe349df9036c8f3a8a13d70c96f742287bc`
+- Local and remote synchronization must be checked with
+  `git rev-parse HEAD` and `git rev-parse origin/main`
 - Total tracked files: 189
 - Git LFS-tracked files: 82
 - All project Markdown documents are tracked and pushed
