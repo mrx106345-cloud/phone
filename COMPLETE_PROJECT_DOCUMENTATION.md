@@ -1,6 +1,6 @@
 # PhoneBot - Complete Project Documentation
 
-**Last Updated:** 2026-12-30
+**Last Updated:** 2026-12-31
 **Project Location:** `call_agent/`
 **GitHub Repository:** https://github.com/mrx106345-cloud/phone.git
 
@@ -8,7 +8,7 @@
 
 ## Table of Contents
 1. [Project Overview](#project-overview)
-2. [What Was Skipped in Git](#what-was-skipped-in-git)
+2. [What Was Pushed and Skipped in Git](#what-was-pushed-and-skipped-in-git)
 3. [Project Structure](#project-structure)
 4. [Complete Setup Process](#complete-setup-process)
 5. [Environment Configuration](#environment-configuration)
@@ -61,10 +61,27 @@ PhoneBot is a Windows desktop AI call center application that:
   generated installer. GitHub's Git LFS per-file limit is 2 GB; distribute the
   installer using a release/download service instead.
 
-The repository's earlier commits contain these assets as regular Git blobs.
-Follow `GITHUB_SETUP_INSTRUCTIONS.md` to convert runtime/model history to LFS
-and remove installer output from local history before the first push. Check the
-GitHub LFS quota before uploading several gigabytes.
+### What Was Pushed and Skipped in Git
+
+Verified against GitHub on 2026-12-31:
+
+| Item | Result | Verification |
+|---|---|---|
+| Repository state | Pushed and synchronized | Local `main` and `origin/main` are commit `d037245f314d03c625a1498877b6c1eebdd04379` |
+| Project files | Pushed | 189 tracked files in the repository |
+| Source, tests, migrations, and docs | Pushed with regular Git | Includes all Markdown files, Python sources, SQL migrations, tests, and setup/build scripts |
+| Runtime/model files | Pushed with Git LFS | 82 files are tracked as LFS objects |
+| `.env.example`, `PhoneBot.spec`, `.dockerignore` | Pushed | Tracked project configuration inputs |
+| Generated installer | Not pushed | `installer/Output/` is ignored and is not present in `git ls-files` |
+| Local database | Not pushed | `phone_agent.db` is ignored |
+| Environment and secret files | Not pushed | `.env`, `.env.pre_apikey.bak`, `.env.*` variants, and private PEM/key files are ignored |
+| Private signing key | Not pushed | `keygen/license_priv.pem` is ignored and must remain local |
+| Public signing keys | Pushed | `keygen/license_pub.pem` and `vendor/license_pub.pem` are public verification keys |
+| Build/cache data | Not pushed | `dist/`, `build/`, `__pycache__/`, virtual environments, logs, and test caches are ignored |
+
+The tracked repository contains LFS pointer entries, not local model or runtime
+binary contents. On a new machine, run `git lfs pull` after cloning. The
+generated installer must be distributed separately as a release/download asset.
 
 ---
 
@@ -999,8 +1016,8 @@ python -c "from license import verify; print(verify('YOUR_LICENSE_KEY'))"
 
 ### To Continue This Project:
 
-1. **Git setup:** Follow `GITHUB_SETUP_INSTRUCTIONS.md` to migrate the historical
-   runtime/model assets to LFS and remove generated installer output before push.
+1. **Git setup:** `main` is already pushed and synchronized with GitHub. Follow
+   `GITHUB_SETUP_INSTRUCTIONS.md` for cloning, LFS downloads, and future pushes.
 
 2. **Complete Verification:**
    - Test live Twilio inbound call

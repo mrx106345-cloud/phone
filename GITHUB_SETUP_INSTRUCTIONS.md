@@ -18,6 +18,19 @@ The generated installer is intentionally excluded. The current installer is
 larger than GitHub's 2 GB per-file Git LFS limit; publish it through a suitable
 release or download service instead.
 
+## Verified push status
+
+As of 2026-12-31, `main` is pushed and synchronized with
+`https://github.com/mrx106345-cloud/phone.git`.
+
+- Local `HEAD`: `d037245f314d03c625a1498877b6c1eebdd04379`
+- Remote `origin/main`: `d037245f314d03c625a1498877b6c1eebdd04379`
+- Total tracked files: 189
+- Git LFS-tracked files: 82
+- All project Markdown documents are tracked and pushed
+- `phone_agent.db`, `.env*` files, private keys, caches, build output, and
+  `installer/Output/` remain excluded
+
 ## Initial repository migration
 
 The original commits contain large files as regular Git blobs. Adding LFS rules
